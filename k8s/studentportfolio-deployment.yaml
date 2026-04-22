@@ -12,6 +12,8 @@ spec:
       labels:
         app: studentportfolio
     spec:
+      imagePullSecrets:
+        - name: ghcr-secret
       containers:
         - name: studentportfolio
           image: ghcr.io/jashan-in/module6-part3-jashan/studentportfolio:latest

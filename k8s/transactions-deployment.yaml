@@ -12,6 +12,8 @@ spec:
       labels:
         app: transactions
     spec:
+      imagePullSecrets:
+        - name: ghcr-secret
       containers:
         - name: transactions
           image: ghcr.io/jashan-in/module6-part3-jashan/transactions:latest
