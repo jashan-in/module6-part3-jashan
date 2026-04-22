@@ -14,7 +14,7 @@ spec:
     spec:
       containers:
         - name: transactions
-          image: transactions:latest
+          image: ghcr.io/jashan-in/module6-part3-jashan/transactions:latest
           imagePullPolicy: Always
           ports:
             - containerPort: 3001
