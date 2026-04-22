@@ -12,10 +12,12 @@ spec:
       labels:
         app: backend
     spec:
+      imagePullSecrets:
+        - name: ghcr-secret
       containers:
         - name: backend
-          image: backend:latest
-          imagePullPolicy: Never
+          image: ghcr.io/jashan-in/module6-part3-jashan/backend:latest
+          imagePullPolicy: Always
           ports:
             - containerPort: 5000
           env:

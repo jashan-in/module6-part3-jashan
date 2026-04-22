@@ -15,6 +15,6 @@ spec:
       containers:
         - name: studentportfolio
           image: studentportfolio:latest
-          imagePullPolicy: Never
+          imagePullPolicy: Always
           ports:
             - containerPort: 80

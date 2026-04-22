@@ -10,14 +10,28 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout
+      - name: Checkout Code
         uses: actions/checkout@v3
 
       - name: Login to GHCR
-        run: echo ${{ secrets.CR_PAT }} | docker login ghcr.io -u ${{ github.actor }} --password-stdin
+        run: echo "${{ secrets.CR_PAT }}" | docker login ghcr.io -u ${{ github.actor }} --password-stdin
 
-      - name: Build Image
-        run: docker build -t ghcr.io/${{ github.repository }}/backend:${{ github.sha }} ./backend
+      # 🔹 Build Images
+      - name: Build Backend Image
+        run: docker build -t ghcr.io/${{ github.repository }}/backend:latest ./backend
 
-      - name: Push Image
-        run: docker push ghcr.io/${{ github.repository }}/backend:${{ github.sha }}
+      - name: Build Transactions Image
+        run: docker build -t ghcr.io/${{ github.repository }}/transactions:latest ./transactions
+
+      - name: Build Frontend Image
+        run: docker build -t ghcr.io/${{ github.repository }}/studentportfolio:latest ./studentportfolio
+
+      # 🔹 Push Images
+      - name: Push Backend Image
+        run: docker push ghcr.io/${{ github.repository }}/backend:latest
+
+      - name: Push Transactions Image
+        run: docker push ghcr.io/${{ github.repository }}/transactions:latest
+
+      - name: Push Frontend Image
+        run: docker push ghcr.io/${{ github.repository }}/studentportfolio:latest
